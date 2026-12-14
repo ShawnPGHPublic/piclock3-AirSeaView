@@ -1,0 +1,98 @@
+# The shape of config.yaml.  Required: without it the clock will not load
+# the plugin.  Defaults live in config.yaml, not here.
+
+description: >
+  An angled harbor scope. Ships and aircraft around a latitude and
+  longitude you set. The chart is seen from the south, looking down, so
+  altitude is height above the water. There is no rotating sweep. Each
+  track keeps its last four reports, fading toward the oldest, and the
+  line is removed when the target leaves the circle. The altitude scale
+  stops 10% above the highest aircraft on the glass. The ground is the
+  OpenStreetMap-based canvas for this station, with no text labels, drawn at the same angle. It is
+  read once, when the widget starts, from the latitude and longitude in
+  this config. Outside the circle is black. North is at the far side
+  unless bearing says otherwise.
+
+settings:
+
+  latitude:
+    of: [number, string]
+    help: Latitude of the station the circle is centered on.  A number, or
+      a brace name such as {location.latitude}.
+  longitude:
+    of: [number, string]
+    help: Longitude of the station.  A number, or a brace name such as
+      {location.longitude}.
+  bearing:
+    is: number
+    range: [0, 360]
+    unit: degrees
+    help: Which true bearing sits at the top of the scope.  0 is north.
+      Tracking is the full circle either way.
+  radius:
+    is: number
+    range: [0.5, 250]
+    help: Distance from the station coordinates to either side of the
+      rectangle, in radius-unit. The chart is twice this wide. Ships and
+      aircraft past this distance are not requested. Open Waters refuses
+      a box much past a hundred square degrees, so a very wide radius on
+      that feed is not requested.
+  radius-unit:
+    is: string
+    help: mi, km, or nm.  The caption prints the radius in this unit.
+  ships:
+    is: string
+    help: openwaters, aishub, aisstream, aiscatcher, or off.  openwaters
+      needs no key.  aiscatcher polls a station on this network.
+  flights:
+    is: string
+    help: adsb, opensky, or off.  Both flight feeds are free and need no key.
+      adsb is adsb.lol.  opensky is the OpenSky Network.
+  aiscatcher-url:
+    is: string
+    help: AIS-catcher web viewer, only when ships is aiscatcher.  A host
+      and port such as http://192.168.1.50:8119 uses /api/ships.json.
+      8119 is the viewer beside a control panel on 8118.  Point this at
+      the map, not the control panel.  If that path 404s, set the full
+      /api/v1/vessels URL instead.
+  username:
+    is: string
+    help: AISHub username.  Write {apikeys.aishub} and put the username in
+      ApiKeys.yaml.  Used only when ships is aishub.
+  apikey:
+    is: string
+    help: AISStream API key.  Write {apikeys.aisstream} and put the key in
+      ApiKeys.yaml.  Used only when ships is aisstream.
+  token:
+    is: string
+    help: Optional Bearer token for an AIS-catcher API that requires one.
+      Write {apikeys.aiscatcher}.  Leave empty for the open web viewer.
+      Not used for AISHub or AISStream, and not the AISStream key.
+  refresh:
+    is: number
+    unit: seconds
+    range: [5, 86400]
+    help: How often a polled feed is asked, and how often a dropped
+      AISStream socket is tried again.  AISHub is never asked more than
+      once a minute.  adsb.lol, OpenSky, and Open Waters wait at least
+      15 seconds.  AIS-catcher may be asked every 5 seconds.
+  max-age:
+    is: number
+    unit: minutes
+    range: [1, 180]
+    help: How long a target stays on the scope after its last report.
+      A snapshot feed replaces its layer on each reply.
+  max-targets:
+    is: number
+    range: [1, 2000]
+    help: How many of the nearest targets are drawn, per layer, when the
+      circle is crowded.
+  legend:
+    is: bool
+    help: Color the ship count and the aircraft count in the caption.
+      false prints them in the theme color.
+  font-size:
+    is: font-size
+    help: How tall the caption is, as a fraction of the region's height or
+      as a measure such as 16px.  The widget's display size is the region
+      the layout gives it.
