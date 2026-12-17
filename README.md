@@ -4,6 +4,8 @@ A [PiClock3](https://github.com/n0bel/PiClock3) widget. Ships and aircraft
 around a latitude and longitude, drawn as if you are looking down at an
 angle. Altitude is height above the water. There is no rotating sweep.
 
+<img width="481" height="404" alt="3DFlight" src="https://github.com/user-attachments/assets/b7a4aeab-f92a-475c-90ef-ad45b06780af" />
+
 The ground is the map, read once when the widget starts from the
 latitude, longitude, and radius already in the config. It is not read
 again if you change page. The map fills the whole region, tilted, so
